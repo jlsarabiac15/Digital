@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#dfb7ff",
+            "on-error-container": "#ffdad6",
+            "on-primary": "#1e00a5",
+            "secondary": "#e6feff",
+            "on-secondary-fixed": "#002021",
+            "on-tertiary-fixed": "#2d004f",
+            "on-primary-container": "#dbd8ff",
+            "error-container": "#93000a",
+            "on-primary-fixed-variant": "#3422cc",
+            "tertiary": "#dfb7ff",
+            "primary-fixed-dim": "#c3c0ff",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#00dce5",
+            "surface-variant": "#353437",
+            "on-secondary-container": "#006c71",
+            "tertiary-fixed": "#f1daff",
+            "background": "#131315",
+            "surface-dim": "#131315",
+            "surface-container-highest": "#353437",
+            "on-background": "#e5e1e4",
+            "on-secondary-fixed-variant": "#004f53",
+            "on-surface": "#e5e1e4",
+            "inverse-on-surface": "#313032",
+            "on-tertiary-fixed-variant": "#6b00b0",
+            "surface-bright": "#39393b",
+            "secondary-container": "#00f4fe",
+            "outline": "#918fa1",
+            "primary-container": "#5046e5",
+            "on-tertiary-container": "#edd2ff",
+            "tertiary-container": "#8f00e9",
+            "surface-container-low": "#1c1b1d",
+            "surface": "#131315",
+            "primary-fixed": "#e2dfff",
+            "on-surface-variant": "#c7c4d8",
+            "surface-container": "#201f21",
+            "on-tertiary": "#4b007e",
+            "secondary-fixed": "#63f7ff",
+            "outline-variant": "#464555",
+            "on-primary-fixed": "#0f0069",
+            "surface-container-high": "#2a2a2c",
+            "on-error": "#690005",
+            "inverse-surface": "#e5e1e4",
+            "inverse-primary": "#4e44e3",
+            "surface-tint": "#c3c0ff",
+            "surface-container-lowest": "#0e0e10",
+            "primary": "#c3c0ff",
+            "on-secondary": "#003739"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-page": "64px",
+            "unit": "8px",
+            "gutter": "24px",
+            "bento-gap": "16px"
+          },
+          "fontFamily": {
+            "display-xl": ["Space Grotesk"],
+            "body-md": ["Manrope"],
+            "headline-md": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "body-lg": ["Manrope"],
+            "label-sm": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "display-xl": ["96px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "headline-md": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+            "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<script>
+    function applyTheme() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const modeParam = urlParams.get('mode');
+      if (modeParam) {
+        localStorage.setItem('theme', modeParam);
+      }
+      
+      const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+      } else {
+        document.documentElement.classList.add('light');
+        document.documentElement.classList.remove('dark');
+      }
+    }
+    applyTheme();
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'theme') applyTheme();
+    });
+  </script>
+<style>
+    .glass-card {
+      background: rgba(28, 27, 29, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .neon-border {
+      position: relative;
+    }
+    .neon-border::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(to bottom right, rgba(195, 192, 255, 0.3), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    /* Light Mode Overrides */
+    .light body {
+      background-color: #FFFFFF;
+      color: #0E0E10;
+    }
+    .light .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(20px);
+    }
+    .light .neon-border::after {
+      background: linear-gradient(to bottom right, rgba(80, 70, 229, 0.15), transparent);
+    }
+    .light .text-on-surface-variant {
+      color: #3f3f46;
+    }
+    .light .text-white {
+      color: #0E0E10 !important;
+    }
+    /* Fixed Navigation and Footer Colors - Always Dark */
+    nav, footer {
+      background-color: #0e0e10 !important;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+    nav div, nav a, footer div, footer a {
+      color: white !important;
+    }
+    
+    @media (max-width: 767px) {
+      .font-display-xl {
+        font-size: 48px !important;
+        line-height: 1.1 !important;
+      }
+      h1.text-display-xl {
+        font-size: 48px !important;
+      }
+      .font-display-lg.text-\[40px\], 
+      .font-display-lg.text-\[48px\] {
+        font-size: 32px !important;
+      }
+      .font-headline-md.text-headline-md {
+        font-size: 24px !important;
+      }
+      .text-\[64px\].font-display-lg {
+        font-size: 48px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-white transition-colors duration-300" id="top">
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 border-b shadow-2xl flex justify-between items-center px-8 h-20 max-w-full mx-auto transition-colors duration-300">
+<div class="font-['Space_Grotesk'] tracking-tight text-xl font-bold tracking-tighter uppercase">ARCHITECT.OS</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-['Space_Grotesk'] tracking-tight text-indigo-400 border-b-2 border-indigo-500 pb-1 hover:text-white transition-colors duration-300 active:scale-95 transition-transform" href="index.html#proyectos">Proyectos</a>
+<a class="font-['Space_Grotesk'] tracking-tight hover:text-indigo-400 transition-colors duration-300 active:scale-95 transition-transform" href="index.html#contacto">Contacto</a>
+</div>
+<div class="w-20 md:hidden"></div>
+</nav>
+<main class="pt-32 pb-20 px-8 max-w-7xl mx-auto overflow-x-hidden">
+<!-- Back to Projects Action -->
+<div class="mb-12">
+<a class="group flex items-center gap-2 text-zinc-400 hover:text-primary transition-colors dark:text-zinc-400 light:text-zinc-600" href="index.html#proyectos">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span class="font-label-sm uppercase">Volver a Proyectos</span>
+</a>
+</div>
+<!-- Project Hero -->
+<header class="grid grid-cols-1 lg:grid-cols-12 gap-bento-gap items-end mb-16">
+<div class="lg:col-span-8">
+<h1 class="font-display-xl text-display-xl mb-6">Nexus Wallet v2</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+        La próxima generación de interfaces para finanzas descentralizadas. Diseñada para la precisión institucional con una estética de consumo.
+      </p>
+</div>
+<div class="lg:col-span-4 flex flex-wrap gap-2 pb-4">
+<span class="px-4 py-1.5 glass-card rounded-full font-label-sm text-secondary-fixed border border-secondary-fixed/20 dark:text-secondary-fixed light:text-primary-container">FINTECH</span>
+<span class="px-4 py-1.5 glass-card rounded-full font-label-sm text-tertiary border border-tertiary/20 dark:text-tertiary light:text-tertiary-container">BLOCKCHAIN</span>
+<span class="px-4 py-1.5 glass-card rounded-full font-label-sm text-primary border border-primary/20 dark:text-primary light:text-primary-container">WEB3</span>
+</div>
+</header>
+<!-- Visual Anchor -->
+<section class="mb-bento-gap">
+<div class="relative w-full aspect-[21/9] rounded-xl overflow-hidden glass-card neon-border bg-transparent">
+<img alt="Interfaz de Nexus Wallet" class="w-full h-full object-cover dark:mix-blend-lighten dark:opacity-90 light:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFjF3SLhoshNfa21w93cDb4rR5a9aANjDkpzCxYjc-ebixtca3niYQCkP3CCzdUJegB3at1HY7zbmK-ra5oNUhgIRuOxlyn7o3RGSzidr1B_x6EDFBppHVhpr9Rkk1yUSh-Mz8VaUFxQFHGru0NSff4kiBj2WnwGjDPIskAYGj5NJsGloIk2aEXGuxT-SmqS_GusbhmqyMSCvGvaeTsnkTwp8ASTaLp4bWhm7wZnXJKxv9QwjbMYXiNg3vI_puZ0vcjj7TkdDl8DdA"/>
+</div>
+</section>
+<!-- Bento Grid Section -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-bento-gap mb-16">
+<!-- Problem -->
+<div class="md:col-span-6 p-10 glass-card rounded-xl neon-border flex flex-col justify-between min-h-[320px]">
+<div>
+<div class="w-12 h-12 bg-error-container/20 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-error" data-icon="error">error</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-white">El Problema</h3>
+<p class="font-body-md text-on-surface-variant">
+          Las carteras Web3 tradicionales sufren de una UX fragmentada, altas barreras de entrada y una interfaz orientada a la ingeniería que aleja a los usuarios no técnicos. Gestionar múltiples cadenas y activos se sentía como una tarea técnica en lugar de una estrategia financiera.
+        </p>
+</div>
+</div>
+<!-- Solution -->
+<div class="md:col-span-6 p-10 glass-card rounded-xl neon-border flex flex-col justify-between min-h-[320px]">
+<div>
+<div class="w-12 h-12 bg-secondary-container/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-white">La Solución</h3>
+<p class="font-body-md text-on-surface-variant">
+          Nexus v2 introduce un motor de "Saldo Unificado" que abstrae la complejidad de múltiples cadenas. Creamos un panel de control en React de alto rendimiento utilizando microservicios de Node.js para proporcionar actualizaciones en tiempo real con una latencia inferior a 100ms.
+        </p>
+</div>
+</div>
+<!-- Tech Stack -->
+<div class="md:col-span-8 p-10 glass-card rounded-xl neon-border">
+<h3 class="font-label-sm uppercase text-zinc-500 mb-8 light:text-zinc-600">Arquitectura del Sistema</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="layers">layers</span>
+<span class="font-headline-md text-xl text-white">React</span>
+</div>
+<p class="text-xs text-on-surface-variant font-body-md">Construcción de interfaces modulares dinámicas y responsivas con gestión de estado compleja.</p>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]" data-icon="palette">palette</span>
+<span class="font-headline-md text-xl text-white">Tailwind</span>
+</div>
+<p class="text-xs text-on-surface-variant font-body-md">Estilo de utilidad-primero diseñado para renderizado glassmorphic de alto rendimiento.</p>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]" data-icon="terminal">terminal</span>
+<span class="font-headline-md text-xl text-white">Node.js</span>
+</div>
+<p class="text-xs text-on-surface-variant font-body-md">Servicios backend escalables para precios de activos en tiempo real y rutas API seguras.</p>
+</div>
+</div>
+</div>
+<!-- Metric -->
+<div class="md:col-span-4 p-10 glass-card rounded-xl neon-border flex flex-col justify-center items-center text-center">
+<div class="text-[64px] font-display-lg text-primary leading-none mb-2">99.9<span class="text-2xl">%</span></div>
+<div class="font-label-sm uppercase text-zinc-500 light:text-zinc-600">Estabilidad Uptime</div>
+<div class="mt-8 w-full bg-zinc-800 light:bg-zinc-200 h-1 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary-container w-[99.9%]"></div>
+</div>
+</div>
+</section>
+<!-- Process -->
+<section class="max-w-4xl mx-auto space-y-12">
+<div>
+<h2 class="font-display-lg text-[40px] mb-8">Proceso y Ejecución</h2>
+<div class="space-y-6">
+<p class="font-body-lg text-on-surface-variant">
+          Diseñar una herramienta financiera significaba priorizar la confianza por encima de todo. El lenguaje visual utiliza el **Glassmorphism** no solo por estética, sino para implicar transparencia en el ecosistema blockchain. Cada interacción está diseñada para ser intencional, utilizando retroalimentación háptica y señales visuales para confirmar acciones críticas de seguridad.
+        </p>
+<div class="aspect-video w-full rounded-xl overflow-hidden glass-card neon-border mt-10">
+<img alt="Trabajo de Proceso" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs-ZEfb4ZslKOSfjQzGj27YQInBlPUJH4x-hV570ppfVdwftuy8i4aZSER3xuHoSIfb559k9WWegu18OaAhmlLw2ynHaPnDp5kismpqWFaGmffC0CiO3dx84gj7MQW7RDdJ1vT7K7YQYySAc15NAOr09boLkAiKhaarl8as4gux8I6dwPnQMUie1MJReSpa3KurcZupz5eEhq_pDgcZG06ZHbSFX4fpkWKmHievuzkCubxBp8AfbJrfRWQ7J6KeaAbGHQYg4XOMHmV"/>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section class="mt-32 p-16 glass-card rounded-2xl neon-border text-center overflow-hidden relative">
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary/20 blur-[120px]"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-secondary-container/20 blur-[120px]"></div>
+<h2 class="font-display-lg text-[48px] mb-6 relative z-10 text-white">¿Próxima Exploración?</h2>
+<p class="font-body-lg text-zinc-400 mb-10 max-w-xl mx-auto relative z-10 light:text-zinc-600">
+      ¿Interesado en ver más experiencias digitales arquitectónicas o discutir un proyecto potencial?
+    </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+<a class="px-8 py-4 bg-primary-container text-on-primary-container rounded-full font-label-sm uppercase hover:shadow-[0_0_20px_rgba(80,70,229,0.4)] transition-all active:scale-95" href="index.html#proyectos">Ver Lista de Proyectos</a>
+<a class="px-8 py-4 glass-card text-white rounded-full font-label-sm uppercase hover:bg-white/10 transition-all active:scale-95 inline-flex items-center justify-center light:text-on-surface" href="index.html#contacto">Contáctame</a>
+</div>
+</section>
+</main>
+<!-- Floating Buttons -->
+<div class="fixed bottom-6 right-6 md:bottom-8 md:right-8 flex flex-col gap-4 z-[60]">
+<a aria-label="Volver arriba" class="w-12 h-12 md:w-14 md:h-14 bg-surface-container-high border border-white/10 text-primary rounded-xl flex items-center justify-center shadow-lg hover:bg-surface-variant transition-all active:scale-90" href="#top">
+<span class="material-symbols-outlined text-2xl">arrow_upward</span>
+</a>
+<a aria-label="WhatsApp" class="w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(37,211,102,0.5)] active:scale-90 transition-all" href="#">
+<svg class="w-8 h-8 md:w-10 md:h-10 fill-current" viewbox="0 0 24 24">
+<path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217s.231.001.332.005c.109.004.258-.041.404.314.145.356.491 1.197.535 1.285.044.088.072.19.014.305-.058.115-.088.19-.173.29-.087.1-.183.223-.261.303-.095.097-.195.203-.083.396.113.193.501.826 1.077 1.339.742.661 1.365.867 1.559.966.193.1.305.083.42-.048.115-.131.491-.572.621-.767.13-.195.26-.165.439-.1.179.065 1.139.538 1.335.635.195.098.326.144.373.225.048.08.048.463-.095.868z"></path>
+</svg>
+</a>
+</div>
+<!-- Footer -->
+<footer class="bg-zinc-950 border-t border-zinc-800/50 w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-8 transition-colors duration-300">
+<div class="font-['Space_Grotesk'] text-xs uppercase tracking-[0.2em] text-zinc-500">© 2024 ARCHITECT.OS — ENGINEERED FOR THE WEB</div>
+<div class="flex gap-8">
+<a class="font-['Space_Grotesk'] text-xs uppercase tracking-widest text-zinc-500 hover:text-white transition-all" href="#">Github</a>
+<a class="font-['Space_Grotesk'] text-xs uppercase tracking-widest text-zinc-500 hover:text-white transition-all" href="#">LinkedIn</a>
+<a class="font-['Space_Grotesk'] text-xs uppercase tracking-widest text-zinc-500 hover:text-white transition-all" href="#">Read.cv</a>
+</div>
+</footer>
+</body></html>
