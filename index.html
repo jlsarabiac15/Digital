@@ -1,0 +1,735 @@
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">// Scripts moved to body bottom for performance and reliability</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#dfb7ff",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#1e00a5",
+                        "secondary": "#e6feff",
+                        "on-secondary-fixed": "#002021",
+                        "on-tertiary-fixed": "#2d004f",
+                        "on-primary-container": "#dbd8ff",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3422cc",
+                        "tertiary": "#dfb7ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#00dce5",
+                        "surface-variant": "#353437",
+                        "on-secondary-container": "#006c71",
+                        "tertiary-fixed": "#f1daff",
+                        "background": "#131315",
+                        "surface-dim": "#131315",
+                        "surface-container-highest": "#353437",
+                        "on-background": "#e5e1e4",
+                        "on-secondary-fixed-variant": "#004f53",
+                        "on-surface": "#e5e1e4",
+                        "inverse-on-surface": "#313032",
+                        "on-tertiary-fixed-variant": "#6b00b0",
+                        "surface-bright": "#39393b",
+                        "secondary-container": "#00f4fe",
+                        "outline": "#918fa1",
+                        "primary-container": "#5046e5",
+                        "on-tertiary-container": "#edd2ff",
+                        "tertiary-container": "#8f00e9",
+                        "surface-container-low": "#1c1b1d",
+                        "surface": "#131315",
+                        "primary-fixed": "#e2dfff",
+                        "on-surface-variant": "#c7c4d8",
+                        "surface-container": "#201f21",
+                        "on-tertiary": "#4b007e",
+                        "secondary-fixed": "#63f7ff",
+                        "outline-variant": "#464555",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-high": "#2a2a2c",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e5e1e4",
+                        "inverse-primary": "#4e44e3",
+                        "surface-tint": "#c3c0ff",
+                        "surface-container-lowest": "#0e0e10",
+                        "primary": "#c3c0ff",
+                        "on-secondary": "#003739"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-page": "64px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "bento-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Space Grotesk"],
+                        "body-md": ["Manrope"],
+                        "headline-md": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "body-lg": ["Manrope"],
+                        "label-sm": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["96px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    
+    const initMobileCarouselObserver = () => {
+        const carousel = document.querySelector('.mobile-carousel-container');
+        const cards = carousel.querySelectorAll('.project-card');
+
+        const observerOptions = {
+            root: carousel,
+            threshold: 0.6
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (window.innerWidth >= 768) return;
+            
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    cards.forEach(c => c.classList.remove('mobile-active'));
+                    entry.target.classList.add('mobile-active');
+                }
+            });
+        }, observerOptions);
+
+        cards.forEach(card => observer.observe(card));
+
+        // Fallback for more precise centering during scroll
+        carousel.addEventListener('scroll', () => {
+            if (window.innerWidth >= 768) return;
+            
+            let closestCard = null;
+            let minDistance = Infinity;
+            const carouselCenter = carousel.offsetWidth / 2;
+
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const cardCenter = rect.left + rect.width / 2;
+                const distance = Math.abs((carousel.getBoundingClientRect().left + carouselCenter) - cardCenter);
+
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestCard = card;
+                }
+            });
+
+            if (closestCard) {
+                cards.forEach(c => c.classList.remove('mobile-active'));
+                closestCard.classList.add('mobile-active');
+            }
+        }, { passive: true });
+    };
+
+    if (document.querySelector('.mobile-carousel-container')) {
+        initMobileCarouselObserver();
+    }
+    </script>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0e0e10;
+            color: #e5e1e4;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        html.light body {
+            background-color: #f8f9fa;
+            color: #1a1a1c;
+        }
+        .glass-card {
+            background: rgba(28, 27, 29, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+        }
+        html.light .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .nav-link.active {
+            color: #5046e5 !important;
+            font-weight: 700;
+        }
+        .nav-link.active::after {
+            width: 100% !important;
+        }
+        #mobile-menu {
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(-20px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #mobile-menu.active {
+            opacity: 1; 
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Light mode specific overrides */
+        html.light .text-white { color: #1a1a1c !important; }
+        html.light .text-on-surface-variant { color: #44474e !important; }
+        html.light .bg-surface-container { background-color: #ffffff; }
+        html.light .bg-surface-container-high { background-color: #ffffff; }
+        html.light .bg-surface-container-lowest { background-color: #f8f9fa; }
+        
+        /* Navbar & Footer stay dark */
+        html.light nav, 
+        html.light #mobile-menu,
+        html.light footer {
+            background-color: #020617 !important;
+            color: #ffffff !important;
+        }
+        html.light nav a,
+        html.light nav button,
+        html.light nav span.material-symbols-outlined {
+            color: #ffffff !important;
+        }
+        html.light nav .nav-link:not(.active) {
+            color: #94a3b8 !important;
+        }
+        html.light nav .nav-link.active {
+            color: #5046e5 !important;
+        }
+        html.light footer .text-slate-500, 
+        html.light footer .text-slate-200 { 
+            color: #94a3b8 !important; 
+        }
+
+        html.light .font-headline-md, 
+        html.light .font-display-xl, 
+        html.light .font-display-lg, 
+        html.light h1, html.light h2, html.light h3, html.light h4 {
+            color: #1a1a1c !important;
+        }
+        
+        html.light .btn-primary-text-fix {
+            color: #ffffff !important;
+        }
+
+        html.light .process-card, 
+        html.light .experience-card-sync,
+        html.light .glass-card.service-card {
+            background: #ffffff !important;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+        }
+    
+        html.light .process-card .text-primary,
+        html.light .service-card .text-primary { color: #5046e5 !important; }
+        html.light .process-card .text-secondary-container,
+        html.light .service-card .text-secondary-container { color: #00898e !important; }
+        html.light .process-card .text-tertiary,
+        html.light .service-card .text-tertiary { color: #8f00e9 !important; }
+
+        .btn-primary-text-fix {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), filter 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn-primary-text-fix:hover {
+            filter: brightness(1.1);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px -5px rgba(80, 70, 229, 0.4);
+        }
+        
+        .project-card, .glass-card, .process-card, .experience-card-sync {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease !important;
+        }
+
+        .project-card:hover, .glass-card:not(.static-card):hover, .process-card:hover, .experience-card-sync:hover {
+            box-shadow: 0 0 20px rgba(80, 70, 229, 0.2) !important;
+            transform: translateY(-8px);
+        }
+
+        /* Hover Border Colors mapping to accent bars (Subtle border version) */
+        [data-accent="primary"]:hover { border-color: rgba(195, 192, 255, 0.4) !important; }
+        [data-accent="secondary"]:hover { border-color: rgba(0, 244, 254, 0.4) !important; }
+        [data-accent="tertiary"]:hover { border-color: rgba(223, 183, 255, 0.4) !important; }
+        [data-accent="primary-container"]:hover { border-color: rgba(80, 70, 229, 0.4) !important; }
+
+        .accent-bar {
+            transition: transform 0.3s ease;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        .group:hover .accent-bar {
+            transform: scaleX(1);
+        }
+    
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #5046e5;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @media (max-width: 1023px) {
+            .mobile-carousel-container {
+                scroll-snap-type: x mandatory;
+                display: flex;
+                overflow-x: auto;
+                padding: 1rem 0 3rem 0;
+                margin-left: -24px;
+                margin-right: -24px;
+                scroll-padding: 0 10%;
+            }
+            .mobile-carousel-container > div {
+                scroll-snap-align: center;
+                flex-shrink: 0;
+                width: 80%;
+                margin: 0 10px;
+            }
+            /* Center padding adjustment to show peeks */
+            .mobile-carousel-container::before,
+            .mobile-carousel-container::after {
+                content: '';
+                flex: 0 0 10%;
+            }
+            .project-card.mobile-active .accent-bar,
+            .process-card.mobile-active .accent-bar {
+                transform: scaleX(1);
+            }
+            .project-card.mobile-active[data-accent="primary"], .process-card.mobile-active[data-accent="primary"] { border-color: rgba(195, 192, 255, 0.4) !important; }
+            .project-card.mobile-active[data-accent="secondary"], .process-card.mobile-active[data-accent="secondary"] { border-color: rgba(0, 244, 254, 0.4) !important; }
+            .project-card.mobile-active[data-accent="tertiary"], .process-card.mobile-active[data-accent="tertiary"] { border-color: rgba(223, 183, 255, 0.4) !important; }
+            .project-card.mobile-active[data-accent="primary-container"], .process-card.mobile-active[data-accent="primary-container"] { border-color: rgba(80, 70, 229, 0.4) !important; }
+            .project-card.mobile-active, .process-card.mobile-active {
+                box-shadow: 0 0 20px rgba(80, 70, 229, 0.2) !important;
+                transform: translateY(-8px);
+                z-index: 10;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .desktop-grid-structure {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body class="font-body-md bg-surface-container-lowest text-on-surface" id="top">
+<nav class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/10 shadow-lg">
+<div class="flex justify-between items-center px-6 h-20 w-full max-w-screen-2xl mx-auto relative z-50">
+<a class="text-2xl font-black text-white bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-500 font-['Space_Grotesk'] tracking-tight" href="#top">ARCHITECT</a>
+<div class="hidden md:flex items-center gap-8 font-['Space_Grotesk'] tracking-tight">
+<a class="nav-link text-slate-400 transition-all active:scale-95 duration-200 ease-out px-3 py-2 hover:text-primary" href="#proyectos">Proyectos</a>
+<a class="nav-link text-slate-400 transition-all active:scale-95 duration-200 ease-out px-3 py-2 hover:text-primary" href="#experiencia">Experiencia</a>
+<a class="nav-link text-slate-400 transition-all active:scale-95 duration-200 ease-out px-3 py-2 hover:text-primary" href="#proceso">Proceso</a>
+<a class="nav-link text-slate-400 transition-all active:scale-95 duration-200 ease-out px-3 py-2 hover:text-primary" href="#contacto">Contacto</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-white hover:bg-white/10 rounded-lg transition-all active:scale-95 flex items-center justify-center" id="theme-toggle">
+<span class="material-symbols-outlined !text-white" id="theme-icon">dark_mode</span>
+</button>
+<button aria-label="Abrir menú" class="md:hidden p-2 text-white hover:bg-white/5 rounded-lg transition-all active:scale-95 relative" id="menu-toggle">
+<span class="material-symbols-outlined !text-white" id="menu-icon">menu</span>
+</button>
+</div>
+</div>
+<div class="fixed top-20 left-0 w-full h-[calc(100vh-80px)] bg-slate-950 z-40 flex flex-col items-center justify-center p-8 space-y-10 md:hidden shadow-2xl" id="mobile-menu">
+<a class="nav-link text-3xl font-bold font-['Space_Grotesk'] text-slate-300 transition-colors hover:text-primary" href="#proyectos">Proyectos</a>
+<a class="nav-link text-3xl font-bold font-['Space_Grotesk'] text-slate-300 transition-colors hover:text-primary" href="#experiencia">Experiencia</a>
+<a class="nav-link text-3xl font-bold font-['Space_Grotesk'] text-slate-300 transition-colors hover:text-primary" href="#proceso">Proceso</a>
+<a class="nav-link text-3xl font-bold font-['Space_Grotesk'] text-slate-300 transition-colors hover:text-primary" href="#contacto">Contacto</a>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[80vh] flex flex-col items-center justify-center px-6 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute top-1/4 left-1/4 w-72 md:w-96 h-72 md:h-96 bg-primary/20 rounded-full blur-[80px] md:blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-80 md:w-[500px] h-80 md:h-[500px] bg-tertiary-container/10 rounded-full blur-[100px] md:blur-[150px]"></div>
+</div>
+<div class="relative z-10 text-center max-w-5xl">
+<div class="inline-block mb-6 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-md">
+<span class="font-label-sm text-[10px] md:text-label-sm text-primary uppercase tracking-widest">Arquitecto de Experiencias Digitales</span>
+</div>
+<h1 class="font-display-xl text-4xl sm:text-5xl md:text-display-xl text-white mb-8 leading-tight">
+                Diseñando y Desarrollando <br class="hidden sm:block"/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary-container to-tertiary">Experiencias Digitales</span>
+</h1>
+<p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12 px-4">
+                Fusionando la precisión del código con la estética visual de vanguardia para crear productos digitales que definen el futuro.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center px-6">
+<a class="px-8 py-4 bg-gradient-to-r from-primary-container to-tertiary-container text-white btn-primary-text-fix font-label-sm text-label-sm rounded-xl shadow-lg hover:shadow-primary/20 transition-all active:scale-95 inline-flex items-center justify-center" href="#proyectos">
+                    VER PROYECTOS
+                </a>
+<a class="px-8 py-4 bg-transparent border border-outline/30 text-white font-label-sm text-label-sm rounded-xl hover:bg-white/5 transition-all active:scale-95 inline-flex items-center justify-center [html.light_&amp;]:border-[#1a1a1c] [html.light_&amp;]:text-[#1a1a1c] hover:border-primary/60 hover:bg-primary/5 hover:shadow-sm" href="#contacto">
+                    CONTACTO
+                </a>
+</div>
+</div>
+</section>
+<!-- Projects Grid Section -->
+<section class="max-w-7xl mx-auto px-6 py-24 scroll-mt-24" id="proyectos"><h2 class="font-headline-md text-3xl md:text-headline-md text-white mb-12 md:mb-16 flex items-center gap-4">
+<span class="w-8 md:w-12 h-px bg-primary"></span>
+        PROYECTOS DESTACADOS
+    </h2>
+<div class="desktop-grid-structure">
+<!-- Featured Large Card -->
+<div class="group relative overflow-hidden rounded-xl project-card glass-card flex flex-col border-white/10 lg:col-span-2 lg:row-span-2 min-h-[420px] lg:min-h-0 mb-6 md:mb-0" data-accent="secondary">
+<div class="h-64 lg:h-auto lg:aspect-video overflow-hidden bg-slate-900 relative">
+<img alt="Nexus Wallet" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoOzFYWM2JxjHNej0vKUbBk46TToxGtcfzVjoftbPDSDlwvaQO9kP2LrTOzxslY1k9d__c5Q1_WBIxXQ9M_cjolQyNPA8MhaBxjKMfFS7WJgR9Nee6peUZYSyOty7rYRnm4UypjNHIFue5VoDukkCAK9LeiEffNt212F0yY1arAgtuPJ48MBdcPfKZDa7UrVAx8ZBNxl3Eld3KhasfEWIUjwnauh544XJvWHARp39s7pMhirTFaWD50SfftwQSPLMnRaHMZg71hoYO"/>
+<div class="absolute top-6 left-6">
+<span class="px-3 py-1 rounded-full bg-secondary-container/90 text-[11px] text-on-secondary-container font-bold uppercase backdrop-blur-sm">Caso de Estudio Destacado</span>
+</div>
+</div>
+<div class="p-6 lg:p-8 flex flex-col justify-center relative flex-grow">
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 border border-secondary-container/50 text-[10px] text-secondary-container font-bold uppercase">Fintech</span>
+</div>
+<h3 class="font-headline-md text-2xl lg:text-3xl text-white mb-3">Nexus Wallet v2</h3>
+<p class="font-body-md text-sm lg:text-base text-on-surface-variant mb-4 line-clamp-2">Gestión de activos digitales de próxima generación con visualización avanzada en tiempo real.</p>
+<a class="text-secondary-container text-xs lg:text-sm font-bold flex items-center gap-2 hover:gap-4 transition-all uppercase tracking-widest mt-auto" href="detalle.html">
+            EXPLORAR <span class="material-symbols-outlined text-lg">arrow_right_alt</span>
+</a>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary-container accent-bar"></div>
+</div>
+</div>
+<!-- Carousel Container for ALL other cards -->
+<div class="mobile-carousel-container lg:contents lg:grid lg:grid-cols-2 lg:col-span-2 lg:row-span-2 lg:gap-bento-gap no-scrollbar">
+<div class="group relative overflow-hidden rounded-xl project-card glass-card flex flex-col border-white/10 min-h-[300px] lg:min-h-0" data-accent="primary">
+<div class="h-40 overflow-hidden bg-slate-900">
+<img alt="Zenith App" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6fAHiCdGk-43KebBx9dPh8UY61BaXFaUShEvDwQKupwnSvL91dmYZUgEy7BM2ymaV6ZnFdmIfnVRjBKw2z1SsEXBLe3etE978nxSUWBUY9Yg4K5K9oNEa1lErmdJVhcZn6Tl6xzzBAlyoYX7QEA1j2ZbKAHew9QNsIi2NERzmoIG2OmlEoglcfErCAYp04SPNrXASTRDCpongKW_ggLf5Ns95zQJ9asX2bsDkoGoaHV2TkcufSx7tnodZcPcLAPXAOecln4sCzEPm"/>
+</div>
+<div class="p-5 flex flex-col flex-grow relative">
+<h3 class="font-headline-md text-base text-white mb-1">Zenith App</h3>
+<p class="text-xs text-on-surface-variant mb-auto line-clamp-2">Productividad optimizada.</p>
+<button class="mt-4 text-primary text-[10px] font-bold flex items-center gap-1.5 hover:gap-2.5 transition-all uppercase tracking-wider">SABER MÁS <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-primary accent-bar"></div>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl project-card glass-card flex flex-col border-white/10 min-h-[300px] lg:min-h-0" data-accent="tertiary">
+<div class="h-40 overflow-hidden bg-slate-900">
+<img alt="Core OS" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8r2polSkiPEcHY2dJzy-pfhQT7c4h9fQpUrxt76PLnorLey_nNKPd2g4JvGU-x39CklJWbpdtbW73S7GdP0thWGbRGAOV7Unj9VuK3IDc29zXC4VtymoYoUZEIXV7s-Lvl56rqrD0a7OTt304OSOypZAIKtyDQ37pV81k9ekh5s2okm-RghlW1lKVniy3pJTkMlPQmidTxyEZxAjK4NZGgxch1yNZI_nwu1iO-Te4y5nHj6b8tbBOhx7oyViqDPaffxs2iQF32Q1U"/>
+</div>
+<div class="p-5 flex flex-col flex-grow relative">
+<h3 class="font-headline-md text-base text-white mb-1">Core OS</h3>
+<p class="text-xs text-on-surface-variant mb-auto line-clamp-2">Sistemas embebidos de alta precisión.</p>
+<button class="mt-4 text-tertiary text-[10px] font-bold flex items-center gap-1.5 hover:gap-2.5 transition-all uppercase tracking-wider">SABER MÁS <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-tertiary accent-bar"></div>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl project-card glass-card flex flex-col border-white/10 min-h-[300px] lg:min-h-0" data-accent="secondary">
+<div class="h-40 overflow-hidden bg-slate-900">
+<img alt="Horizon CRM" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI0PR3t3vE41KXtdS1ICqjpiUUEPFpMeHYVZLFeN-emlDEfe1QCcQgwJtWdvPR2HmTT3WusjzXT4HPZKu124V4zktVMrwycG8gFgy6Tiz0b51M3_CCNbbr7AcY_1O7ihoKLQaw6ZCbJehJvDVWUy_r8krzGojtoKth4pyI1_B327RU_eomAZr239yFciVjbD4dmXYaZo7poNEHNa7G-XeBnDYvmHg_kQ898VrqXqwPus17kIazRFLnvHXxT30sX_lwh5NQmy2P8REn"/>
+</div>
+<div class="p-5 flex flex-col flex-grow relative">
+<h3 class="font-headline-md text-base text-white mb-1">Horizon CRM</h3>
+<p class="text-xs text-on-surface-variant mb-auto line-clamp-2">Gestión de relaciones en la nube.</p>
+<button class="mt-4 text-secondary-container text-[10px] font-bold flex items-center gap-1.5 hover:gap-2.5 transition-all uppercase tracking-wider">SABER MÁS <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary-container accent-bar"></div>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl project-card glass-card flex flex-col border-white/10 min-h-[300px] lg:min-h-0" data-accent="primary-container">
+<div class="h-40 overflow-hidden bg-slate-900">
+<img alt="Lunar Dashboard" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANygy0rxDCzE_3ppDJlh166WEOnwNdM3pjQadh_sWhwOf3M8uU424HrL8fKL_z0VeBSuVxP6TqIDbgLjmskAJ2OqQctThtb2aoJ4jmkWKuOwaGzhIqVgSb_YSTA56JloeEs2J30YSNckd01t67zAO5bxiHnxPq_1T7CiFCHwPv4grO8UX6IoTRKYckI_kni6cDi17Ct3uH0a3uz2O8f8oZaXS_Yp3FdYGpwVXKXItVYUgsa2daPVKMijssbUcFkMKJZCWnocfv9-DB"/>
+</div>
+<div class="p-5 flex flex-col flex-grow relative">
+<h3 class="font-headline-md text-base text-white mb-1">Lunar Monitor</h3>
+<p class="text-xs text-on-surface-variant mb-auto line-clamp-2">Monitoreo de datos en tiempo real.</p>
+<button class="mt-4 text-primary-container text-[10px] font-bold flex items-center gap-1.5 hover:gap-2.5 transition-all uppercase tracking-wider">SABER MÁS <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-primary-container accent-bar"></div>
+</div>
+</div>
+<!-- Row 2 cards on desktop, also in carousel on mobile -->
+<div class="group relative overflow-hidden rounded-xl project-card glass-card flex flex-col border-white/10 min-h-[300px] lg:min-h-0 lg:col-span-1" data-accent="tertiary">
+<div class="h-40 overflow-hidden bg-slate-900">
+<img alt="Aura Real Estate" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_fehUhaGa2USX5dTcRB7i_7eqKar1Wx3jEkKuXASxMrZPN7MlfnkjRHEBX3M2jOCbn89cQkgzPgFUVkZMGmXvKSAKFCukMLPoH2GERWLjxT1pFZ9-JjFuwXOckcPj8knKL8pUwhFhfn7TACx1TAG6xxQQEbooj9QQVbR1-v_O00gqUpF0rAqXDYaewrejg0__zmCeKRnIqJF-ou-bWiv-xr6wdsew3f2QlNU4u_2qWdxxIyYxOKf7Kr-OR44knVPtFWE-nHjUaKED"/>
+</div>
+<div class="p-5 flex flex-col flex-grow relative">
+<div class="flex gap-2 mb-2">
+<span class="px-2 py-0.5 rounded-full bg-tertiary/20 border border-tertiary/50 text-[10px] text-tertiary font-bold uppercase">Web</span>
+</div>
+<h3 class="font-headline-md text-base text-white mb-1">Aura Homes</h3>
+<p class="text-xs text-on-surface-variant mb-auto line-clamp-2">Portal inmobiliario inmersivo con recorridos 3D.</p>
+<button class="mt-4 text-tertiary text-[10px] font-bold flex items-center gap-1.5 hover:gap-2.5 transition-all uppercase tracking-wider">SABER MÁS <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-tertiary accent-bar"></div>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl glass-card flex flex-col border-dashed border-2 border-white/10 items-center justify-center p-6 text-center hover:border-primary/40 transition-all cursor-pointer min-h-[300px] lg:min-h-0 lg:col-span-1">
+<div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary">add</span>
+</div>
+<h3 class="font-headline-md text-lg text-white mb-1">Ver archivo</h3>
+<p class="text-[10px] text-on-surface-variant">Explora más de 20 proyectos adicionales.</p>
+</div>
+<div class="hidden lg:flex border border-white/5 rounded-xl glass-card opacity-30 items-center justify-center text-[10px] uppercase tracking-widest text-on-surface-variant min-h-[300px] lg:col-span-1">Próximamente</div>
+<div class="hidden lg:flex border border-white/5 rounded-xl glass-card opacity-30 items-center justify-center text-[10px] uppercase tracking-widest text-on-surface-variant min-h-[300px] lg:col-span-1">Próximamente</div>
+</div>
+</div></section>
+<!-- Services Section -->
+<div class="scroll-mt-24" id="experiencia">
+<section class="bg-surface-container py-24 md:py-32">
+<div class="max-w-7xl mx-auto px-6">
+<h2 class="font-headline-md text-3xl md:text-headline-md text-white mb-12 md:mb-16 flex items-center gap-4 uppercase">
+<span class="w-8 md:w-12 h-px bg-primary"></span>
+                    MIS SERVICIOS
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+<div class="group p-8 rounded-xl glass-card service-card border border-white/5 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl relative overflow-hidden" data-accent="primary">
+<div class="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 transition-colors group-hover:bg-primary/20">
+<span class="material-symbols-outlined text-primary text-3xl">architecture</span>
+</div>
+<h3 class="font-headline-md text-2xl md:text-headline-md text-white mb-4">Diseño de Sistemas</h3>
+<p class="font-body-md text-on-surface-variant">Arquitectura visual escalable y documentación técnica para equipos de producto.</p>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-primary accent-bar"></div>
+</div>
+<div class="group p-8 rounded-xl glass-card service-card border border-white/5 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl relative overflow-hidden" data-accent="secondary">
+<div class="w-16 h-16 rounded-2xl bg-secondary-container/10 border border-secondary-container/20 flex items-center justify-center mb-6 transition-colors group-hover:bg-secondary-container/20">
+<span class="material-symbols-outlined text-secondary-container text-3xl">style</span>
+</div>
+<h3 class="font-headline-md text-2xl md:text-headline-md text-white mb-4">UI de Alta Gama</h3>
+<p class="font-body-md text-on-surface-variant">Interfaces refinadas con micro-interacciones fluidas y enfoque tipográfico.</p>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary-container accent-bar"></div>
+</div>
+<div class="group p-8 rounded-xl glass-card service-card border border-white/5 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl relative overflow-hidden" data-accent="tertiary">
+<div class="w-16 h-16 rounded-2xl bg-tertiary/10 border border-tertiary/20 flex items-center justify-center mb-6 transition-colors group-hover:bg-tertiary/20">
+<span class="material-symbols-outlined text-tertiary text-3xl">terminal</span>
+</div>
+<h3 class="font-headline-md text-2xl md:text-headline-md text-white mb-4">Desarrollo Full-Stack</h3>
+<p class="font-body-md text-on-surface-variant">Implementación robusta utilizando stacks modernos: React, Node.js y Cloud Native.</p>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-tertiary accent-bar"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Process Section -->
+<div class="scroll-mt-24" id="proceso">
+<section class="py-24 md:py-32 px-6 max-w-7xl mx-auto">
+<h2 class="font-headline-md text-3xl md:text-headline-md text-white mb-12 md:mb-16 flex items-center gap-4 uppercase">
+<span class="w-8 md:w-12 h-px bg-primary"></span>
+                Mi Proceso Creativo
+            </h2>
+<div class="mobile-carousel-container lg:grid lg:grid-cols-4 gap-6 md:gap-8 no-scrollbar">
+<div class="p-8 rounded-xl process-card border border-white/5 shadow-sm duration-300 transition-all hover:-translate-y-2 hover:shadow-xl relative overflow-hidden group glass-card min-h-[220px]" data-accent="primary">
+<span class="text-primary font-display-xl text-4xl block mb-4">01</span>
+<h4 class="text-white font-bold mb-2">Descubrimiento</h4>
+<p class="text-sm text-on-surface-variant">Análisis profundo de objetivos y necesidades del usuario.</p>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-primary accent-bar"></div>
+</div>
+<div class="p-8 rounded-xl process-card border border-white/5 shadow-sm duration-300 transition-all hover:-translate-y-2 hover:shadow-xl relative overflow-hidden group glass-card min-h-[220px]" data-accent="secondary">
+<span class="text-secondary-container font-display-xl text-4xl block mb-4">02</span>
+<h4 class="text-white font-bold mb-2">Estrategia</h4>
+<p class="text-sm text-on-surface-variant">Planificación de arquitectura y flujos de experiencia.</p>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary-container accent-bar"></div>
+</div>
+<div class="p-8 rounded-xl process-card border border-white/5 shadow-sm duration-300 transition-all hover:-translate-y-2 hover:shadow-xl relative overflow-hidden group glass-card min-h-[220px]" data-accent="tertiary">
+<span class="text-tertiary font-display-xl text-4xl block mb-4">03</span>
+<h4 class="text-white font-bold mb-2">Diseño</h4>
+<p class="text-sm text-on-surface-variant">Creación visual de alta fidelidad y prototipos interactivos.</p>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-tertiary accent-bar"></div>
+</div>
+<div class="p-8 rounded-xl process-card border border-white/5 shadow-sm duration-300 transition-all hover:-translate-y-2 hover:shadow-xl relative overflow-hidden group glass-card min-h-[220px]" data-accent="primary-container">
+<span class="text-primary-container font-display-xl text-4xl block mb-4">04</span>
+<h4 class="text-white font-bold mb-2">Desarrollo</h4>
+<p class="text-sm text-on-surface-variant">Codificación limpia y despliegue en producción.</p>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-primary-container accent-bar"></div>
+</div>
+</div>
+</section>
+</div>
+<!-- Contact Section -->
+<section class="max-w-4xl mx-auto px-6 py-24 md:py-32 scroll-mt-24" id="contacto">
+<div class="glass-card static-card rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-48 md:w-64 h-48 md:h-64 bg-primary/10 rounded-full blur-[60px] md:blur-[80px] -mr-24 -mt-24 md:-mr-32 md:-mt-32"></div>
+<h2 class="font-display-lg text-2xl md:text-headline-md text-white mb-12 text-center uppercase tracking-tight">Iniciemos un Proyecto</h2>
+<form class="space-y-6 relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase ml-2">Nombre</label>
+<input class="w-full bg-white/5 border border-white/10 [html.light_&amp;]:border-slate-300 [html.light_&amp;]:text-[#1a1a1c] rounded-xl px-6 py-4 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-slate-400" placeholder="Tu nombre" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase ml-2">Email</label>
+<input class="w-full bg-white/5 border border-white/10 [html.light_&amp;]:border-slate-300 [html.light_&amp;]:text-[#1a1a1c] rounded-xl px-6 py-4 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-slate-400" placeholder="hola@ejemplo.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase ml-2">Mensaje</label>
+<textarea class="w-full bg-white/5 border border-white/10 [html.light_&amp;]:border-slate-300 [html.light_&amp;]:text-[#1a1a1c] rounded-xl px-6 py-4 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-slate-400" placeholder="Cuéntame sobre tu visión..." rows="4"></textarea>
+</div>
+<button class="w-full py-5 bg-gradient-to-r from-primary-container via-tertiary-container to-primary-container bg-[length:200%_100%] text-white btn-primary-text-fix font-label-sm text-label-sm rounded-xl shadow-xl hover:shadow-primary/30 transition-all active:scale-[0.98] uppercase tracking-[0.2em]">
+                    Enviar Mensaje
+                </button>
+</form>
+</div>
+</section>
+</main>
+<footer class="bg-slate-950 w-full py-12 px-8 border-t border-slate-800">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-7xl mx-auto">
+<div class="text-lg font-bold text-slate-200 font-['Space_Grotesk'] text-sm uppercase tracking-widest">ARCHITECT</div>
+<p class="font-['Space_Grotesk'] text-[10px] md:text-xs uppercase tracking-widest text-slate-500 text-center">
+            © 2024 Architect of Digital Experiences. Todos los derechos reservados.
+        </p>
+<div class="flex gap-4 md:gap-6">
+<a class="font-['Space_Grotesk'] text-[10px] md:text-xs uppercase tracking-widest text-slate-500 hover:text-indigo-500 transition-all duration-300" href="#">LinkedIn</a>
+<a class="font-['Space_Grotesk'] text-[10px] md:text-xs uppercase tracking-widest text-slate-500 hover:text-indigo-500 transition-all duration-300" href="#">GitHub</a>
+<a class="font-['Space_Grotesk'] text-[10px] md:text-xs uppercase tracking-widest text-slate-500 hover:text-indigo-500 transition-all duration-300" href="#">Instagram</a>
+</div>
+</div>
+</footer>
+<div class="fixed bottom-6 right-6 md:bottom-8 md:right-8 flex flex-col gap-4 z-[60]">
+<a aria-label="Volver arriba" class="w-12 h-12 md:w-14 md:h-14 bg-surface-container-high border border-white/10 text-primary rounded-xl flex items-center justify-center shadow-lg hover:bg-surface-variant transition-all active:scale-90" href="#top">
+<span class="material-symbols-outlined text-2xl">arrow_upward</span>
+</a>
+<a aria-label="WhatsApp" class="w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(37,211,102,0.5)] active:scale-90 transition-all" href="#">
+<svg class="w-8 h-8 md:w-10 md:h-10 fill-current" viewbox="0 0 24 24">
+<path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217s.231.001.332.005c.109.004.258-.041.404.314.145.356.491 1.197.535 1.285.044.088.072.19.014.305-.058.115-.088.19-.173.29-.087.1-.183.223-.261.303-.095.097-.195.203-.083.396.113.193.501.826 1.077 1.339.742.661 1.365.867 1.559.966.193.1.305.083.42-.048.115-.131.491-.572.621-.767.13-.195.26-.165.439-.1.179.065 1.139.538 1.335.635.195.098.326.144.373.225.048.08.048.463-.095.868z"></path>
+</svg>
+</a>
+</div>
+<script>const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const html = document.documentElement;
+
+    const updateThemeUI = (theme) => {
+        if (theme === 'dark') {
+            html.classList.remove('light');
+            html.classList.add('dark');
+            themeIcon.textContent = 'light_mode';
+        } else {
+            html.classList.remove('dark');
+            html.classList.add('light');
+            themeIcon.textContent = 'dark_mode';
+        }
+    };
+
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    updateThemeUI(currentTheme);
+
+    themeToggle.addEventListener('click', () => {
+        const isDark = html.classList.contains('dark');
+        const newTheme = isDark ? 'light' : 'dark';
+        updateThemeUI(newTheme);
+        localStorage.setItem('theme', newTheme);
+    });
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+        menuIcon.textContent = mobileMenu.classList.contains('active') ? 'close' : 'menu';
+    });
+
+    const sections = document.querySelectorAll('section[id], div[id].scroll-mt-24');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const changeActiveLink = () => {
+        let index = sections.length;
+        while (--index && window.scrollY + 100 < sections[index].offsetTop) {}
+        navLinks.forEach((link) => link.classList.remove('active'));
+        const activeId = sections[index] ? sections[index].getAttribute('id') : 'top';
+        const activeLinks = document.querySelectorAll(`.nav-link[href="#${activeId}"]`);
+        activeLinks.forEach(link => link.classList.add('active'));
+    };
+
+    window.addEventListener('scroll', changeActiveLink);
+    changeActiveLink();
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('active')) {
+                mobileMenu.classList.remove('active');
+                menuIcon.textContent = 'menu';
+            }
+        });
+    });
+
+    const initMobileCarousel = () => {
+        const containers = document.querySelectorAll('.mobile-carousel-container');
+        
+        containers.forEach(container => {
+            const cards = container.querySelectorAll('.project-card, .process-card');
+
+            const updateActiveCard = () => {
+                if (window.innerWidth >= 1024) {
+                    cards.forEach(c => c.classList.remove('mobile-active'));
+                    return;
+                }
+
+                const containerRect = container.getBoundingClientRect();
+                const containerCenter = containerRect.left + containerRect.width / 2;
+
+                let closestCard = null;
+                let minDistance = Infinity;
+
+                cards.forEach(card => {
+                    const cardRect = card.getBoundingClientRect();
+                    const cardCenter = cardRect.left + cardRect.width / 2;
+                    const distance = Math.abs(containerCenter - cardCenter);
+
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        closestCard = card;
+                    }
+                });
+
+                cards.forEach(c => c.classList.remove('mobile-active'));
+                if (closestCard) {
+                    closestCard.classList.add('mobile-active');
+                }
+            };
+
+            let scrollTimeout;
+            container.addEventListener('scroll', () => {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(updateActiveCard, 50);
+                updateActiveCard();
+            }, { passive: true });
+            
+            window.addEventListener('resize', updateActiveCard);
+            // Run initially
+            setTimeout(updateActiveCard, 100);
+        });
+    };
+
+    document.addEventListener('DOMContentLoaded', initMobileCarousel);
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        initMobileCarousel();
+    }</script>
+</body></html>
